@@ -59,6 +59,16 @@ footer {
 
 }
 
+.project-info:hover {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid white;
+    border-radius: 15px;
+    padding: 10px 15px;
+    background-color: #141e39;
+}
+
 .logo {
     width: 50px;
     height: 50px;
@@ -69,7 +79,6 @@ footer {
     text-decoration: none;
     font-size: 24px;
 }
-
 
 
 main {
@@ -103,13 +112,6 @@ main {
     margin-bottom: 10px;
     margin-top: 10px;
 }
-.icon2 {
-    width: 210px;
-    height: 110px;
-    object-fit: flex;
-    margin-bottom: 10px;
-    margin-top: 10px;
-}
 
 
 .card h3 {
@@ -127,6 +129,17 @@ main {
 .card a {
     margin-top: auto;           
     background-color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 22px;
+    font-size: 16px;
+    font-family: inherit;       
+    cursor: pointer;
+    text-decoration: none;
+}
+.card a:hover {
+    margin-top: auto;           
+    background-color: rgb(222, 222, 222);
     border: none;
     border-radius: 10px;
     padding: 6px 22px;
