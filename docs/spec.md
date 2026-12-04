@@ -41,16 +41,16 @@
 
 | Подсистема | За что отвечает | Ключевые понятия |
 | :--------- | :-------------- | :--------------- |
-| Источники данных | Сбор и проверка метрик | `regions`, `raw_metric_records`, `metrics` |
+| Источники данных | Сбор и проверка метрик | `regions`, `grades`, `raw_metric_records`, `metrics` |
 | Рейтинг регионов | Нормализация сырых записей метрик, расчёт рейтинга регионов и отображение на сайте | `regions`, `metrics`, `grades`, `weights`, `normalized_metric_records`, `region_ratings` |
 
 ### Ключевые рабочие процессы
 
 | Процесс | Что запускает | Основные шаги |
 | :------ | :------------ | :------------ |
-| **1. Импорт сырых записей метрик** | Консольная программа (Этап 1) | **1.** Полностью очистить старые записи в таблице `raw_metric_records`, если таковые имеются → **2.** Скачать CSV-версию Google Таблицы с сырыми данными по ссылке → **3.** Считать строки из файла и сохранить в таблицу `raw_metric_records`. |
-| **2. Валидация и нормализация** | Консольная программа (Этап 2, автоматически после Этапа 1) | **1.** Считать все сырые записи метрик из `raw_metric_records` → **2.** Проверить названия регионов и метрик по справочникам `regions` и `metrics` и отсечь строки со значением «Нет данных» → **3.** Конвертировать сырые записи метрик в числа и нормализовать их в баллы от 1.0 до 100.0 → **4.** Записать результат в таблицу `normalized_metric_records`. |
-| **3. Расчёт итогового рейтинга** | Консольная программа (Этап 3, автоматически после Этапа 2) | **1.** Считать нормализованные записи метрик из `normalized_metric_records` → **2.** Рассчитать итоговый рейтинг для каждого региона на основе весов из таблицы `weights` → **3.** Сохранить финальный результат в таблицу `region_ratings`. |
+| **1. Импорт сырых записей метрик** | Консольный скрипт (Этап 1) | **1.** Полностью очистить старые записи в таблице `raw_metric_records`, если таковые имеются → **2.** Скачать CSV-версию Google Таблицы с сырыми данными по ссылке → **3.** Считать строки из файла и сохранить в таблицу `raw_metric_records`. |
+| **2. Валидация и нормализация** | Консольный скрипт (Этап 2, автоматически после Этапа 1) | **1.** Считать все сырые записи метрик из `raw_metric_records` → **2.** Проверить названия регионов и метрик по справочникам `regions` и `metrics` → **3.** Конвертировать сырые записи метрик в числа и нормализовать их в баллы от 1.0 до 10.0 (в случае отсутствия данных присвоить балл 0.0) → **4.** Записать результат в таблицу `normalized_metric_records`. |
+| **3. Расчёт итогового рейтинга** | Консольный скрипт (Этап 3, автоматически после Этапа 2) | **1.** Считать нормализованные записи метрик из `normalized_metric_records` → **2.** Рассчитать итоговый рейтинг для каждого региона на основе весов из таблицы `weights` (если итоговый рейтинг меньше 1, то округлить до 1) → **3.** Сохранить финальный результат в таблицу `region_ratings`. |
 | **4. Просмотр рейтинга с фильтрацией** | Открытие сайта | **1.** Выбрать грейд из `grades` (обязательно) → **2.** Получить из БД рейтинг регионов из `region_ratings` → **3.** Отобразить данные на сайте. |
 
 ## Проектирование базы данных (Концептуальный и логический этапы)
@@ -61,14 +61,24 @@
 
 #### Справочные сущности
 
+##### Округи (districts)
+
+| Поле | Тип данных | Ограничения | Описание |
+| :--- | :--------- | :---------- | :--- |
+| `id` | integer | PK, IDENTITY | Первичный ключ (автоинкремент) |
+| `name` | text | NOT NULL, UNIQUE | Название округа |
+| `slug` | text | NOT NULL, UNIQUE | Человекопонятный URL |
+
 ##### Регионы (regions)
 
 | Поле | Тип данных | Ограничения | Описание |
 | :--- | :--------- | :---------- | :------- |
 | `id` | integer | PK, IDENTITY | Первичный ключ, генерируется автоматически |
+| `district_id` | integer | FK, NOT NULL | ID округа из сущности `districts` |
 | `name` | text | NOT NULL, UNIQUE | Название региона |
 | `slug` | text | NOT NULL, UNIQUE | Человекопонятный URL |
 | `population` | integer | NOT NULL | Население |
+| `median_salary` | integer | NULL | Медианная зарплата ИТ-специалиста |
 
 ##### Метрики (metrics)
 
@@ -99,7 +109,7 @@
 
 * **Ограничение таблицы:** UNIQUE (`grade_id`, `metric_id`).
 
-#### Операционные сущности
+#### Транзакционные сущности
 
 ##### Сырые записи метрик (raw_metric_records)
 
@@ -119,10 +129,10 @@
 | `region_id` | integer | FK, NOT NULL | ID региона из сущности `regions` |
 | `metric_id` | integer | FK, NOT NULL | ID метрики из сущности `metrics` |
 | `grade_id` | integer | FK, NULL | ID грейда из сущности `grades` |
-| `value` | numeric(10,1) | NOT NULL | Валидированное числовое значение |
-| `normalized_score` | numeric(4,1) | NOT NULL, CHECK (normalized_score >= 0.0 AND normalized_score <= 100.0) | Нормализованная запись метрики |
+| `value` | numeric(10,1) | NULL | Валидированное числовое значение |
+| `normalized_score` | numeric(3,1) | NOT NULL, CHECK (normalized_score >= 0.0 AND normalized_score <= 10.0) | Нормализованная запись метрики |
 
-* **Ограничение таблицы:** UNIQUE (`region_id`, `metric_id`, `grade_id`).
+* **Ограничение таблицы:** UNIQUE NULLS NOT DISTINCT (`region_id`, `metric_id`, `grade_id`).
 
 ##### Итоговые рейтинги (region_ratings)
 
@@ -131,7 +141,7 @@
 | `id` | integer | PK, IDENTITY | Первичный ключ, генерируется автоматически |
 | `region_id` | integer | FK, NOT NULL | Связь со справочником `regions` |
 | `grade_id` | integer | FK, NOT NULL | Связь со справочником `grades` |
-| `total_score` | integer | NOT NULL, CHECK (total_score >= 1 AND total_score <= 100) | Итоговый рейтинг региона для конкретного грейда |
+| `total_score` | numeric(3,1) | NOT NULL, CHECK (total_score >= 1.0 AND total_score <= 10.0) | Итоговый рейтинг региона для конкретного грейда |
 
 * **Ограничение таблицы:** UNIQUE (`region_id`, `grade_id`).
 
@@ -139,6 +149,7 @@
 
 ```mermaid
 erDiagram
+    districts ||--o{ regions : "объединяет"
     regions ||--o{ normalized_metric_records : "имеет"
     metrics ||--o{ normalized_metric_records : "находится в"
     grades |o--o{ normalized_metric_records : "уточняет"
@@ -147,11 +158,20 @@ erDiagram
     grades ||--o{ weights : "корректирует"
     metrics ||--o{ weights : "используется в"
 
-    regions {
+    districts {
         integer id PK "IDENTITY"
         text name "NOT NULL, UNIQUE"
         text slug "NOT NULL, UNIQUE"
+    }
+
+    regions {
+        integer id PK "IDENTITY"
+        text name "NOT NULL, UNIQUE"
+        integer district_id FK "NOT NULL"
+        text slug "NOT NULL, UNIQUE"
         integer population "NOT NULL"
+        integer median_salary "NULL"
+
     }
 
     metrics {
@@ -181,15 +201,15 @@ erDiagram
         integer region_id FK "NOT NULL"
         integer metric_id FK "NOT NULL"
         integer grade_id FK "NULL"
-        numeric_10_1 value "NOT NULL"
-        numeric_4_1 normalized_score "NOT NULL, CHECK 0.0..100.0"
+        numeric_10_1 value "NULL"
+        numeric_3_1 normalized_score "NOT NULL, CHECK 0.0..10.0"
     }
 
     region_ratings {
         integer id PK "IDENTITY"
         integer region_id FK "NOT NULL"
         integer grade_id FK "NOT NULL"
-        integer total_score "NOT NULL, CHECK 1..100"
+        numeric_3_1 total_score "NOT NULL, CHECK 1.0..10.0"
     }
 
     weights {

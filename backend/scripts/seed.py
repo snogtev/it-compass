@@ -2,17 +2,15 @@ import asyncio
 import json
 from pathlib import Path
 
-import anyio
 from app.database import Base, engine
-from app.models import Grade, Metric, Region, Weight
+from app.models import District, Grade, Metric, Region, Weight
 from sqlalchemy import insert, select
 
 SEED_DIR = Path(__file__).resolve().parent.parent / 'data' / 'seed'
 
-SEED_FILES = {'regions.json': Region,
-              'metrics.json': Metric,
+SEED_FILES = {'metrics.json': Metric,
               'grades.json': Grade,
-              'weights.json': Weight
+              'districts.json': District
               }
 
 async def main():
@@ -20,21 +18,19 @@ async def main():
         for table in reversed(Base.metadata.sorted_tables):
             await conn.execute(table.delete())
 
-        for file, table in list(SEED_FILES.items())[:3]:
-            async with await anyio.open_file(SEED_DIR / file) as f:
-                content = await f.read()
-                data = json.loads(content)
+        for file, table in SEED_FILES.items():
+            content = (SEED_DIR / file).read_text(encoding='utf-8')
+            data = json.loads(content)
 
             columns = insert(table).values(data)
             await conn.execute(columns)
 
-        file, table = list(SEED_FILES.items())[3]
         metric_map = dict((await conn.execute(select(Metric.slug, Metric.id))).all())
         grade_map = dict((await conn.execute(select(Grade.slug, Grade.id))).all())
+        district_map = dict((await conn.execute(select(District.slug, District.id))).all())
 
-        async with await anyio.open_file(SEED_DIR / file) as f:
-            content = await f.read()
-            data = json.loads(content)
+        content = (SEED_DIR / 'weights.json').read_text(encoding='utf-8')
+        data = json.loads(content)
 
         columns = [
             {
@@ -46,10 +42,18 @@ async def main():
             for metric, weight in item['weights'].items()
         ]
 
-        await conn.execute(insert(table).values(columns))
+        await conn.execute(insert(Weight).values(columns))
+
+        content = (SEED_DIR / 'regions.json').read_text(encoding='utf-8')
+        data = json.loads(content)
+
+        for item in data:
+            item['district_id'] = district_map[item.pop('district')]
+
+        columns = insert(Region).values(data)
+        await conn.execute(columns)
         
     print('Справочные таблицы успешно заполнены.')
-
 
 
 if __name__ == '__main__':
