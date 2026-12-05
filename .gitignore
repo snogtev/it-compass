@@ -310,6 +310,7 @@ pyrightconfig.json
 
 # Database files
 *.db
+*.csv
 
 # JetBrains
 *.idea

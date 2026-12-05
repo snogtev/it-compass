@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Южный",
+    "slug": "southern"
+  },
+  {
+    "name": "Сибирский",
+    "slug": "siberian"
+  },
+  {
+    "name": "Приволжский",
+    "slug": "volga"
+  },
+  {
+    "name": "Дальневосточный",
+    "slug": "far-eastern"
+  },
+  {
+    "name": "Северо-Кавказский",
+    "slug": "north-caucasian"
+  },
+  {
+    "name": "Северо-Западный",
+    "slug": "northwestern"
+  },
+  {
+    "name": "Центральный",
+    "slug": "central"
+  },
+  {
+    "name": "Уральский",
+    "slug": "ural"
+  }
+]

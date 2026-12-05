@@ -11,11 +11,13 @@
 ## 🛠️ Tech Stack
 
 ![Python](https://img.shields.io/badge/python-%233670A0.svg?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
 ![SQLAlchemy](https://img.shields.io/badge/sqlalchemy-%23D71F00.svg?style=for-the-badge&logo=sqlalchemy&logoColor=white)
 ![Alembic](https://img.shields.io/badge/Alembic-%23000000.svg?style=for-the-badge)
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/css-%23663399.svg?style=for-the-badge&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![D3.js](https://img.shields.io/badge/D3.JS-%23000000.svg?style=for-the-badge&logo=D3&logoColor=#ff823e)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
 
 ## 🗺️ Roadmap
@@ -26,7 +28,7 @@
 * [x] Set up PostgreSQL via Docker Compose
 * [x] Implement database models and constraints with SQLAlchemy
 * [x] Configure database migrations with Alembic
-* [ ] Seed reference tables
+* [x] Seed reference tables
 * [ ] Write a CLI script for database management (`setup`, `clear`, `refresh`)
 * [ ] Implement the `/subjects` endpoint with filtering by district and subject
 * [ ] Implement the `/subjects/{subject_slug}` endpoint

@@ -18,14 +18,23 @@ class Direction(str, enum.Enum):
     forward = 'forward'
     backward = 'backward'
 
-# ! Справочные сущности
+# ! Справочные таблицы
+
+class District(Base):
+    __tablename__ = 'districts'
+
+    id: Mapped[int] = mapped_column(Identity(), primary_key=True)
+    name: Mapped[str] = mapped_column(Text, unique=True)
+    slug: Mapped[str] = mapped_column(Text, unique=True)
 class Region(Base):
     __tablename__ = 'regions'
 
     id: Mapped[int] = mapped_column(Identity(), primary_key=True)
     name: Mapped[str] = mapped_column(Text, unique=True)
     slug: Mapped[str] = mapped_column(Text, unique=True)
+    district_id: Mapped[int] = mapped_column(ForeignKey('districts.id'))
     population: Mapped[int] = mapped_column()
+    median_salary: Mapped[int | None] = mapped_column()
 
 class Metric(Base):
     __tablename__ = 'metrics'
@@ -65,7 +74,7 @@ class Weight(Base):
         ),
     )
 
-# ! Операционные сущности
+# ! Транзакционные таблицы
 class RawMetricRecord(Base):
     __tablename__ = 'raw_metric_records'
 
@@ -82,12 +91,12 @@ class NormalizedMetricRecord(Base):
     region_id: Mapped[int] = mapped_column(ForeignKey('regions.id'))
     metric_id: Mapped[int] = mapped_column(ForeignKey('metrics.id'))
     grade_id: Mapped[int | None] = mapped_column(ForeignKey('grades.id'))
-    value: Mapped[Decimal] = mapped_column(Numeric(10, 1))
-    normalized_score: Mapped[Decimal] = mapped_column(Numeric(4, 1))
+    value: Mapped[Decimal | None] = mapped_column(Numeric(10, 1))
+    normalized_score: Mapped[Decimal] = mapped_column(Numeric(3, 1))
 
     __table_args__ = (
         CheckConstraint(
-            'normalized_score >= 0.0 AND normalized_score <= 100.0',
+            'normalized_score >= 0.0 AND normalized_score <= 10.0',
             name='ck_normalized_score_range',
         ),
         UniqueConstraint(
@@ -95,6 +104,7 @@ class NormalizedMetricRecord(Base):
             'metric_id',
             'grade_id',
             postgresql_nulls_not_distinct=True,
+            name='uq_normalized_score_region_metric_grade'
         ),
     )
 
@@ -104,11 +114,11 @@ class RegionRating(Base):
     id: Mapped[int] = mapped_column(Identity(), primary_key=True)
     region_id: Mapped[int] = mapped_column(ForeignKey('regions.id'))
     grade_id: Mapped[int] = mapped_column(ForeignKey('grades.id'))
-    total_score: Mapped[int]
+    total_score: Mapped[Decimal] = mapped_column(Numeric(3, 1))
 
     __table_args__ = (
         CheckConstraint(
-            'total_score >= 1 AND total_score <= 100',
+            'total_score >= 1.0 AND total_score <= 10.0',
             name='ck_total_score_range',
         ),
         UniqueConstraint(
