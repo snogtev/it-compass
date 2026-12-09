@@ -22,18 +22,24 @@
 
 ## 🗺️ Roadmap
 
-* [x] Define and analyze subject domain
-* [x] Design database schema
+### Analysis & Modeling
+
+* [x] Define and analyze subject domain, user segments, and core workflows
 * [x] Devise scoring methodology
+* [x] Design relational database schema and ER diagram
+
+### Backend
+
 * [x] Set up PostgreSQL via Docker Compose
 * [x] Implement database models and constraints with SQLAlchemy
 * [x] Configure database migrations with Alembic
-* [x] Seed reference tables
-* [ ] Write a CLI script for database management (`setup`, `clear`, `refresh`)
-* [ ] Implement the `/subjects` endpoint with filtering by district and subject
-* [ ] Implement the `/subjects/{subject_slug}` endpoint
-* [ ] Implement the `/subjects/compare` endpoint for comparing two subjects
-* [ ] Implement the `/subjects/rating` endpoint
+* [x] Seed reference tables (`districts`, `regions`, `metrics`, `grades`)
+* [ ] Write a CLI tool for database management (`setup`, `clear`, `refresh`)
+* [x] Extract & Load: Implement CSV ingestion from Google Sheets into `raw_metric_records`
+* [ ] Implement the /subjects endpoint with filtering by district and subject
+* [ ] Implement the /subjects/{subject_slug} endpoint
+* [ ] Implement the /subjects/compare endpoint for comparing two subjects
+* [ ] Implement the /subjects/rating endpoint
 
 ## 📚 Documentation
 
