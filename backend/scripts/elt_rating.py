@@ -5,7 +5,7 @@ from pathlib import Path
 import httpx
 from app.database import engine
 from app.models import RawMetricRecord
-from sqlalchemy import insert
+from sqlalchemy import delete, insert
 
 CSV_DIR = Path(__file__).resolve().parent.parent / 'data' 
 URL = 'https://docs.google.com/spreadsheets/d/1lIBTPfrnWqKXFGtRRADZOQvK1OPc1kHU6KBLiLMRR1s/gviz/tq?tqx=out:csv'
@@ -51,6 +51,7 @@ async def main():
     columns = parse_raw_metric_records(rows)
 
     async with engine.begin() as conn:
+        await conn.execute(delete(RawMetricRecord))
         await conn.execute(insert(RawMetricRecord).values(columns))
 
 if __name__ == '__main__':
