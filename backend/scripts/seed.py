@@ -2,9 +2,9 @@ import asyncio
 import json
 from pathlib import Path
 
-from app.database import Base, engine
+from app.database import engine
 from app.models import District, Grade, Metric, Region, Weight
-from sqlalchemy import insert, select
+from sqlalchemy import delete, insert, select
 
 SEED_DIR = Path(__file__).resolve().parent.parent / 'data' / 'seed'
 
@@ -13,10 +13,12 @@ SEED_FILES = {'metrics.json': Metric,
               'districts.json': District
               }
 
+MODELS_TO_CLEAR = (Weight, Region, District, Grade, Metric)
+
 async def main():
     async with engine.begin() as conn:
-        for table in reversed(Base.metadata.sorted_tables):
-            await conn.execute(table.delete())
+        for model in MODELS_TO_CLEAR:
+            await conn.execute(delete(model))
 
         for file, table in SEED_FILES.items():
             content = (SEED_DIR / file).read_text(encoding='utf-8')
@@ -52,9 +54,6 @@ async def main():
 
         columns = insert(Region).values(data)
         await conn.execute(columns)
-        
-    print('Справочные таблицы успешно заполнены.')
-
 
 if __name__ == '__main__':
     asyncio.run(main())
