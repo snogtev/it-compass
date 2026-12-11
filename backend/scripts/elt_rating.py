@@ -47,10 +47,11 @@ def parse_raw_metric_records(rows):
     return columns
 
 async def main():
-    rows = fetch_raw_metric_records()
-    columns = parse_raw_metric_records(rows)
-
     async with engine.begin() as conn:
+
+        rows = fetch_raw_metric_records()
+        columns = parse_raw_metric_records(rows)
+
         await conn.execute(delete(RawMetricRecord))
         await conn.execute(insert(RawMetricRecord).values(columns))
 
