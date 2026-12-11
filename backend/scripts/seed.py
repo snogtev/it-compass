@@ -1,10 +1,13 @@
 import asyncio
 import json
+import logging
 from pathlib import Path
 
 from app.database import engine
 from app.models import District, Grade, Metric, Region, Weight
 from sqlalchemy import delete, insert, select
+
+logger = logging.getLogger(__name__)
 
 SEED_DIR = Path(__file__).resolve().parent.parent / 'data' / 'seed'
 
@@ -57,8 +60,18 @@ async def main():
     async with engine.begin() as conn:
         for model in MODELS_TO_CLEAR:
             await conn.execute(delete(model))
+        logger.info('Справочные таблицы очищены')
+
         await seed_direct_tables(conn)
+        logger.info('Родительские таблицы заполнены')
+
         await seed_dependent_tables(conn)
+        logger.info('Зависимые таблицы заполнены')
 
 if __name__ == '__main__':
+    logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s | %(levelname)s: %(message)s',
+    datefmt='%H:%M:%S',
+)
     asyncio.run(main())
