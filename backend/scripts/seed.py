@@ -57,21 +57,24 @@ async def seed_dependent_tables(conn):
 
 
 async def main():
-    async with engine.begin() as conn:
-        for model in MODELS_TO_CLEAR:
-            await conn.execute(delete(model))
-        logger.info('Справочные таблицы очищены')
+    try:
+        async with engine.begin() as conn:
+            for model in MODELS_TO_CLEAR:
+                await conn.execute(delete(model))
+            logger.info('Существующие записи в справочных таблицах очищены')
 
-        await seed_direct_tables(conn)
-        logger.info('Родительские таблицы заполнены')
+            await seed_direct_tables(conn)
+            logger.info('Родительские таблицы заполнены')
 
-        await seed_dependent_tables(conn)
-        logger.info('Зависимые таблицы заполнены')
+            await seed_dependent_tables(conn)
+            logger.info('Зависимые таблицы заполнены')
+    except ConnectionRefusedError:
+        logger.error('Не удалось установить соединение с PostgreSQL')
 
 if __name__ == '__main__':
     logging.basicConfig(
     level=logging.INFO,
-    format='%(asctime)s | %(levelname)s: %(message)s',
+    format='%(asctime)s.%(msecs)03d | %(levelname)s: %(message)s',
     datefmt='%H:%M:%S',
 )
     asyncio.run(main())
