@@ -16,7 +16,11 @@ DIRECT_SEEDS = {'metrics.json': Metric,
               'districts.json': District
               }
 
-MODELS_TO_CLEAR = (Weight, Region, District, Grade, Metric)
+REFERENCE_MODELS = (Weight, Region, District, Grade, Metric)
+
+async def clear_reference_tables(conn):
+     for model in REFERENCE_MODELS:
+         await conn.execute(delete(model))
 
 async def seed_direct_tables(conn):
     for file, table in DIRECT_SEEDS.items():
@@ -59,8 +63,7 @@ async def seed_dependent_tables(conn):
 async def main():
     try:
         async with engine.begin() as conn:
-            for model in MODELS_TO_CLEAR:
-                await conn.execute(delete(model))
+            await clear_reference_tables(conn)
             logger.info('Существующие записи в справочных таблицах очищены')
 
             await seed_direct_tables(conn)
