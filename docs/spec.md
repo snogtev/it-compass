@@ -7,7 +7,7 @@
 * **Состояние проекта:** Частичная реализация
 * **Архитектура:** Клиент-серверный монолит
 * **Технологический стек:**
-  * **Backend:** Python, SQLAlchemy, Alembic
+  * **Backend:** Python, FastAPI, SQLAlchemy, Alembic
   * **База данных:** PostgreSQL
   * **Frontend:** HTML, CSS, JavaScript, D3.js
   * **Инфраструктура:** Docker
