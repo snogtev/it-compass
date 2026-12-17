@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cuprum:wght@400&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 /*осн. настройки*/
 
@@ -8,19 +8,25 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: roboto;
+    font-family: 'Nunito';
 }
 
 body {
-    font-family: 'Cuprum', sans-serif;
+    font-family: 'Nunito', sans-serif;
     font-weight: 400;
-    background-color: #11234E;
+    background-image: radial-gradient(
+    circle at 50% center,
+    #11234E,         /* центр */
+    #2751B4 30%,    /* середина */
+    #11234E 100%    /* края: снова тот же цвет, что и в центре — эффект пятна */
+  );
     color: white;
     height: 100vh;
     display: flex;
 }
 
 .sidebar {
+
     width: 300px;
     min-width: 240px;
     padding: 16px 13px;
@@ -30,18 +36,30 @@ body {
     overflow-y: auto;          
 }
 
+p{
+    text-align: center;
+    font-weight: 600;
+}
+
+.logo{
+    width: 150px;
+    height: 65px;
+    margin: 0 auto;
+}
+
 
 /*поисковая строка*/
 
 .search-bar
 {
-    width: 280px;
+    width: 250px;
     height: 30px;
     display: flex;
     align-items: center;
     border: 1px solid #3456A8;
     border-radius: 13px;
     color: white;
+    background-color: #0D1C40;
 }
 
 .search-icon
@@ -78,20 +96,22 @@ body {
     margin-top: 10px;
     display: flex;
     flex-direction: column;
-    border: 1px solid #3456A8;
+
     border-radius: 10px;
-    overflow: hidden;          
+    overflow: hidden;   
+    gap: 12px;       
 }
 
 .levels button {
+    border: 1px solid #516DAE;
+    border-radius: 10px;  
     padding: 3px 13px;
     font-size: 13px;
+    background-color: #213C7C;
+    color: white; 
 }
 button {
-    background-color: #08132E;
-    color: white;
-    border: none;
-    font-family: roboto;
+    font-family: 'Nunito', sans-serif;
     cursor: pointer;
 }
 
@@ -107,15 +127,16 @@ button:active {
 /*топ 10 регионов*/
 
 .top-regions-box {
-    border: 1px solid #8FA3D6;
+    border: 1px solid #3359AA;
     border-radius: 13px;
     padding: 8px 13px;
+    background-color: #11234E;
 }
 
 .top-regions-box p {
     text-align: center;
-    font-size: 11px;
-    margin-bottom: 5px;
+    font-size: 16px;
+    margin-top: 7px;
 }
 
 .top-regions-box ul {
@@ -123,19 +144,51 @@ button:active {
 }
 
 .top-regions-box li {
-    height: 17px;                           
-    border-bottom: 1px solid #2A4A9C;
+    display: flex;
+    height: auto;
+    min-height: 22px;                           
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(
+    to right,
+    #11234E 0%,
+    #3359AA 50%,     
+    #11234E 100%     
+  ) 1;
     margin-bottom: 8px;
+    align-items: center; 
 }
 
+
+.region-num {
+  width: 22px;
+  height: 22px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #516DAE;          
+  color: #fff;                        
+  font-weight: 600;
+  border-radius: 4px;                 
+  margin-right: 10px;       
+  margin-bottom: 10px;          
+  font-size: 13px;
+}
 
 /*градиенты*/
 
 .legend-boxes {
-    display: flex;
+    border: 1px solid #3359AA;
+    border-radius: 13px;
+    padding: 8px 13px;
+    background-color: #11234E;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 16px;
 }
+.legend-boxes p{
+    margin-top: 7px;
+    margin-bottom: 10px;
+}
+ 
  
 .legend-labels {
     display: flex;
@@ -148,11 +201,21 @@ button:active {
     display: flex;
     flex-direction: column;
     gap: 5px;
+
 }
  
-.legend-colors div {
-    width: 18px;
-    height: 18px;
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+
+.legend-item div {
+    width: 48px;
+    height: 24px;
+    border-radius: 5px;
+    flex-shrink: 0;
 }
 
 
@@ -160,30 +223,22 @@ button:active {
 
 .c1 
 {   
-    background-color: #0AC200; 
+    background-color: #17AE0F; 
 }
 .c2 
 {   
-    background-color: #44FF00; 
+    background-color: #95D500; 
 }
 .c3 
 {   
-    background-color: #9DFF00; 
+    background-color: #DDCB04; 
 }
 .c4 
 {   
-    background-color: #FFEA00; 
+    background-color: #FF8000; 
 }
 .c5 
 {   
-    background-color: #FFA600; 
-}
-.c6 
-{   
-    background-color: #FF5900; 
-}
-.c7 
-{
     background-color: #FF0000; 
 }
  
@@ -192,12 +247,19 @@ button:active {
     text-align: center;
     margin-top: auto;
     padding: 10px;
-    border: 1px solid white;
+    border: 1px solid #3359AA;
+    background-color: #213C7C;
     border-radius: 10px;
-    font-size: 16px;
+    font-size: 20px;
+    font-weight: 600;
     text-decoration: none;
-    color: white;
+    color: white;   
 }
+
+.compare-btn:hover {
+    background-color: #1A2A5C;
+}
+
 
 .exit-btn {
     position: absolute;
@@ -300,4 +362,123 @@ button:active {
     white-space: nowrap;                /* название в одну строку */
     overflow: hidden;
     text-overflow: ellipsis;            /* длинное название обрежется "..." */
+}
+
+
+/* Анимейшоны */
+
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(-25px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+
+@keyframes popIn {
+    from { opacity: 0; translate: 0 10px; scale: 0.92; }
+    to   { opacity: 1; translate: 0 0;    scale: 1; }
+}
+
+
+.sidebar > * {
+    animation: fadeLeft 0.6s ease-out backwards;
+}
+
+.sidebar > :nth-child(1) { animation-delay: 0.1s; }
+.sidebar > :nth-child(2) { animation-delay: 0.2s; }
+.sidebar > :nth-child(3) { animation-delay: 0.3s; }
+.sidebar > :nth-child(4) { animation-delay: 0.4s; }
+.sidebar > :nth-child(5) { animation-delay: 0.5s; }
+.sidebar > :nth-child(6) { animation-delay: 0.6s; }
+
+
+.levels button {
+    animation: fadeUp 0.5s ease-out backwards;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.levels button:nth-child(1) { animation-delay: 0.45s; }
+.levels button:nth-child(2) { animation-delay: 0.51s; }
+.levels button:nth-child(3) { animation-delay: 0.57s; }
+.levels button:nth-child(4) { animation-delay: 0.63s; }
+.levels button:nth-child(5) { animation-delay: 0.69s; }
+
+.levels button:active {
+    transform: scale(0.97);
+}
+
+.top-regions-box li {
+    animation: fadeUp 0.4s ease-out backwards;
+}
+
+.top-regions-box li:nth-child(2)  { animation-delay: 0.55s; }
+.top-regions-box li:nth-child(3)  { animation-delay: 0.60s; }
+.top-regions-box li:nth-child(4)  { animation-delay: 0.65s; }
+.top-regions-box li:nth-child(5)  { animation-delay: 0.70s; }
+.top-regions-box li:nth-child(6)  { animation-delay: 0.75s; }
+.top-regions-box li:nth-child(7)  { animation-delay: 0.80s; }
+.top-regions-box li:nth-child(8)  { animation-delay: 0.85s; }
+.top-regions-box li:nth-child(9)  { animation-delay: 0.90s; }
+.top-regions-box li:nth-child(10) { animation-delay: 0.95s; }
+.top-regions-box li:nth-child(11) { animation-delay: 1.00s; }
+
+
+.legend-item {
+    animation: fadeUp 0.4s ease-out backwards;
+}
+
+.legend-item:nth-child(1) { animation-delay: 0.65s; }
+.legend-item:nth-child(2) { animation-delay: 0.72s; }
+.legend-item:nth-child(3) { animation-delay: 0.79s; }
+.legend-item:nth-child(4) { animation-delay: 0.86s; }
+.legend-item:nth-child(5) { animation-delay: 0.93s; }
+
+
+.compare-btn {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.compare-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+.exit-btn {
+    animation: fadeDown 0.6s ease-out 0.8s backwards;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.exit-btn:hover {
+    background-color: #0D1C40;
+    transform: translateY(-2px);
+}
+
+
+#map {
+    animation: fadeIn 1s ease-out 0.2s backwards;
+}
+
+
+#map path {
+    transition: fill 0.4s ease, filter 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.popup.open {
+    animation: popIn 0.25s ease-out;
+    transform-origin: left bottom;
 }

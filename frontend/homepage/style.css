@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cuprum:wght@400&family=Oswald:wght@400&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 
 * {
@@ -8,7 +9,7 @@
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Nunito', sans-serif;
     font-weight: 400;
     background-color: #11224e;
     color: white;
@@ -16,11 +17,11 @@ body {
     display: flex;
     flex-direction: column;
     background-image:
-        url("imgs/background/Laptop.svg"),
-        url("imgs/background/arc1.svg"),
-        url("imgs/background/arc2.svg"),
-        url("imgs/background/arc3.svg"),
-        url("imgs/background/arc4.svg");
+        url("assets/background/laptop.svg"),
+        url("assets/background/arc1.svg"),
+        url("assets/background/arc2.svg"),
+        url("assets/background/arc3.svg"),
+        url("assets/background/arc4.svg");
     background-repeat: no-repeat;
     background-size: 1100px 930px, 250px 300px, 283px 335px, 550px 603px, 403px 477px;
     background-position: 800px 67px, 1650px -10px, 0px -10px, 0px 550px, 0px 500px;   
@@ -44,7 +45,7 @@ hr {
 }
 
 h1 {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Nunito', sans-serif;
     text-align: center;
     font-weight: bold;
     font-size: 72px;
@@ -52,7 +53,7 @@ h1 {
 }
 
 h2 {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Nunito', sans-serif;
     text-align: center;
     font-weight: normal;
     font-size: 56px;
@@ -81,8 +82,6 @@ footer {
     border: 1px solid #516DAE;
     border-radius: 15px;
     padding: 10px 15px;
-    margin-left
-
 }
 
 .project-info:hover {
@@ -104,7 +103,7 @@ footer {
     color: white;
     text-decoration: none;
     font-size: 32px;
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Nunito', sans-serif;
     margin-left: 5px;
 }
 
@@ -150,9 +149,9 @@ main {
 
 .card p {
     font-size: 16px;
-    margin-top: 20px;
+    margin-top: 5px;
     margin-bottom: 6px;
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Nunito', sans-serif;
 }
 
 .card a {
@@ -163,7 +162,7 @@ main {
     border-radius: 10px;
     padding: 15px 47px;
     font-size: 16px;
-    font-family: 'Roboto', sans-serif;       
+    font-family: 'Nunito', sans-serif;       
     cursor: pointer;
     text-decoration: none;
 }
@@ -174,7 +173,7 @@ main {
     border-radius: 10px;
     padding: 15px 47px;
     font-size: 16px;
-    font-family: 'Roboto', sans-serif;       
+    font-family: 'Nunito', sans-serif;       
     cursor: pointer;
     text-decoration: none;
 }
@@ -299,4 +298,64 @@ footer {
 
 .project-info:hover {
     transform: translateY(-3px);
+}
+
+
+/* АДАПТИВ??? */
+
+h1,
+.gradient-text {
+    font-size: clamp(32px, 7vw, 72px);
+}
+
+h2 {
+    font-size: clamp(20px, 4vw, 56px);
+}
+
+
+header,
+.cards {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+
+.card {
+    width: min(320px, 100%);
+}
+
+
+@media (max-width: 1200px) {
+    body {
+        background-image:
+            url("imgs/background/arc2.svg"),
+            url("imgs/background/arc3.svg"),
+            url("imgs/background/arc4.svg");
+        background-size: 283px 335px, 550px 603px, 403px 477px;
+        background-position: 0px -10px, 0px 550px, 0px 500px;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+    body {
+        background-image: none;
+    }
+
+    h1 {
+        padding-top: 24px;
+    }
+
+    h2 {
+        margin-top: 12px;
+    }
+
+    .cards {
+        margin-top: 30px;
+        gap: 16px;
+    }
+
+    footer {
+        justify-content: center;
+    }
 }
