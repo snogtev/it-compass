@@ -50,19 +50,22 @@ def parse_raw_metric_records(rows):
     return columns
 
 async def main():
-    async with engine.begin() as conn:
+    try:
+        async with engine.begin() as conn:
 
-        rows = fetch_raw_metric_records()
-        logger.info('Сырые записи метрик извлечены')
+            rows = fetch_raw_metric_records()
+            logger.info('Сырые записи метрик извлечены')
 
-        columns = parse_raw_metric_records(rows)
-        logger.info('Сырые записи метрик преобразованы')
+            columns = parse_raw_metric_records(rows)
+            logger.info('Сырые записи метрик преобразованы')
 
-        await conn.execute(delete(RawMetricRecord))
-        logger.info('Существующие записи в таблице raw_metric_records очищены')
+            await conn.execute(delete(RawMetricRecord))
+            logger.info('Существующие записи в таблице raw_metric_records очищены')
 
-        await conn.execute(insert(RawMetricRecord).values(columns))
-        logger.info('Таблица raw_metric_records заполнена (%d строк)', len(columns))
+            await conn.execute(insert(RawMetricRecord).values(columns))
+            logger.info('Таблица raw_metric_records заполнена (%d строк)', len(columns))
+    except ConnectionRefusedError:
+        logger.error('Не удалось установить соединение с PostgreSQL')
 
 if __name__ == '__main__':
     logging.basicConfig(
