@@ -5,13 +5,19 @@ from pathlib import Path
 
 import httpx
 from app.database import engine
-from app.models import RawMetricRecord
+from app.models import NormalizedMetricRecord, RawMetricRecord, RegionRating
 from sqlalchemy import delete, insert
 
 logger = logging.getLogger(__name__)
 
 CSV_DIR = Path(__file__).resolve().parent.parent / 'data' 
 URL = 'https://docs.google.com/spreadsheets/d/1lIBTPfrnWqKXFGtRRADZOQvK1OPc1kHU6KBLiLMRR1s/gviz/tq?tqx=out:csv'
+
+TRANSACTIONAL_MODELS = (RegionRating, NormalizedMetricRecord, RawMetricRecord) 
+
+async def clear_transactional_tables(conn):
+     for model in TRANSACTIONAL_MODELS:
+         await conn.execute(delete(model))
 
 def fetch_raw_metric_records():
     r = httpx.get(URL, follow_redirects=True)
@@ -53,14 +59,14 @@ async def main():
     try:
         async with engine.begin() as conn:
 
+            await clear_transactional_tables(conn)
+            logger.info('Существующие записи в транзакционных таблицах очищены')
+
             rows = fetch_raw_metric_records()
             logger.info('Сырые записи метрик извлечены')
 
             columns = parse_raw_metric_records(rows)
             logger.info('Сырые записи метрик преобразованы')
-
-            await conn.execute(delete(RawMetricRecord))
-            logger.info('Существующие записи в таблице raw_metric_records очищены')
 
             await conn.execute(insert(RawMetricRecord).values(columns))
             logger.info('Таблица raw_metric_records заполнена (%d строк)', len(columns))
