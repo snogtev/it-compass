@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cuprum:wght@400&family=Oswald:wght@400&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 
 * {
@@ -8,36 +9,106 @@
 }
 
 body {
-    font-family: 'Cuprum', sans-serif;
+    font-family: 'Nunito', sans-serif;
     font-weight: 400;
     background-color: #11224e;
     color: white;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-image:
+        url("assets/background/logo.svg"),
+        url("assets/background/phone.svg"),
+        url("assets/background/rectangle.svg"),
+        url("assets/background/rectangle2.svg"),
+        url("assets/background/rectangle3.svg"),
+        url("assets/background/arc.svg"),
+        url("assets/background/arc2.svg"),
+        url("assets/background/arc3.svg"),
+        radial-gradient(circle at bottom left, #133B99 0%, #11234E 50%, #11234E 100%);
+    background-repeat: no-repeat;
+    background-size:
+        397px 406px,
+        599px 1000px,
+        279px 1083px,
+        283px 793px,
+        168px 471px,    
+        790px 524px,
+        790px 524px,
+        790px 524px,
+        cover;
+    background-position:
+        right 123px top 100px,          /* logo */
+        left calc(50% - 210px) bottom -200px,   /* phone */
+        left -50px top -10px,           /* rectangle */
+        left calc(50% + 331px) top -10px,   /* rectangle2 */
+        left calc(50% + 244px) top -10px,   /* rectangle3 */
+        right -200px bottom -70px,      /* arc */
+        right -170px bottom -70px,      /* arc2 */
+        right -170px bottom -70px,      /* arc3 */
+        center;
+    background-attachment: scroll;  
+
+}
+.gradient-text {    
+    font-size: 72px;
+    font-weight: bold;
+    font-family: sans-serif;
+
+    background: linear-gradient(180deg, #00B6DF, #0275C7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    margin-left: 20px;
+}
+.semi-bold {
+    font-weight: 600;
+}
+.bold{
+    font-weight: 700;
+    font-size: 48px;
 }
 
 hr {
     color: #152B63;
 }
 
+h2 p {
+    text-indent: 1em;  
+}
+
 h1 {
-    font-family: 'Cuprum', sans-serif;
-    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    text-align: left;
     font-weight: 400;
-    font-size: 48px;
-    padding-top: 45px;
+    font-size: 64px;
+    padding-top: 30px;
+    margin-left: 50px;
+    display: flex;
+    align-items: center;
 }
 
 h2 {
-    font-family: 'Cuprum', sans-serif;
-    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    text-align: left;
     font-weight: 400;
-    font-size: 32px;
-    margin-top: 7px;
+    font-size: 36px;
+    margin-top: 20px;
     margin-bottom: 10px;
+    margin-left: 150px;
 }
 
+h1::before {
+    content: "";
+    display: inline-block;
+    width: 60px;
+    height: 8px;
+    background-color: #00B6DF;
+    margin-right: 40px;
+    vertical-align: middle;
+    border-radius: 4px
+}
 
 img {
     max-width: 100%;
@@ -49,35 +120,10 @@ footer {
     padding: 16px;
 }
 
-.project-info {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    border: 1px solid white;
-    border-radius: 15px;
-    padding: 10px 15px;
-
-}
-
-.project-info:hover {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    border: 1px solid white;
-    border-radius: 15px;
-    padding: 10px 15px;
-    background-color: #141e39;
-}
 
 .logo {
     width: 50px;
     height: 50px;
-}
-
-.project-info a {
-    color: white;
-    text-decoration: none;
-    font-size: 24px;
 }
 
 
@@ -94,20 +140,25 @@ main {
 }
 
 .card {
-    width: 180px;
-    min-height: 120px;
-    flex-shrink: 0;  
-    border-radius: 24px;
+    width: 350px;
+    min-height: 130px;
+    flex-shrink: 0;
+    border-radius: 20px;
     padding: 20px 12px 14px;
     display: flex;
-    flex-direction: column;     
-    align-items: center;
-    text-align: center;
+    flex-direction: row;        /* картинка и текст в строку */
+    align-items: center;        /* выровнять по центру по вертикали */
+    gap: 16px;                  /* отступ между картинкой и текстом */
+    text-align: left;           /* текст по левому краю */
+    border: 3px solid #437BFF;
+    background-color: #162D65;
 }
-
+.div {
+    flex-direction: column;
+}
 .icon {
-    width: 110px;
-    height: 90px;
+    width: 83px;
+    height: 83px;
     object-fit: contain;
     margin-bottom: 10px;
     margin-top: 10px;
@@ -115,25 +166,28 @@ main {
 
 
 .card h3 {
-    font-weight: 400;
-    font-size: 20px;
+    font-weight: 600;
+    font-size: 22px;
     width: 200px;
 }
 
 .card p {
-    font-size: 12px;
-    margin-top: 4px;
+    font-size: 20px;
+    color: #607CBE;
+    margin-top: 5px;
     margin-bottom: 6px;
+    font-family: 'Nunito', sans-serif;
 }
 
 .card a {
-    margin-top: auto;           
+    margin-top: auto;
+    margin-bottom: 20px;            
     background-color: white;
     border: none;
     border-radius: 10px;
-    padding: 6px 22px;
+    padding: 15px 47px;
     font-size: 16px;
-    font-family: inherit;       
+    font-family: 'Nunito', sans-serif;       
     cursor: pointer;
     text-decoration: none;
 }
@@ -142,60 +196,97 @@ main {
     background-color: rgb(222, 222, 222);
     border: none;
     border-radius: 10px;
-    padding: 6px 22px;
+    padding: 15px 47px;
     font-size: 16px;
-    font-family: inherit;       
+    font-family: 'Nunito', sans-serif;       
     cursor: pointer;
     text-decoration: none;
 }
 
-.green
-{
-    background-color: #0BC7A1;
-}
 
-.red
-{
-    background-color: #FF5255;
-}
 
-.blue
-{
-    background-color: #5EA9FF; 
-}
-
-.purple
-{ 
-    background-color: #9E66FF; 
-}
-
-.orange
-{ 
-    background-color: #EA9F49;
+.exit-btn {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    background-color: #08132E;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 5px 10px;
+    border: 2px solid #3359AA;
+    border-radius: 6px;
 }
 
 
-.green a
-{ 
-    color: #0BC7A1;
+/* АНИМАЦИИ */
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.red a
-{
-    color: #FF5255; 
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.blue a
-{ 
-    color: #5EA9FF; 
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
-.purple a
-{ 
-    color: #9E66FF; 
+h1 {
+    animation: fadeDown 0.8s ease-out backwards;
 }
 
-.orange a
-{ 
-    color: #EA9F49; 
+h2 {
+    animation: fadeUp 0.8s ease-out 0.3s backwards;
 }
+
+.card {
+    animation: fadeUp 0.7s ease-out backwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:nth-child(1) { animation-delay: 0.5s; }
+.card:nth-child(2) { animation-delay: 0.65s; }
+.card:nth-child(3) { animation-delay: 0.8s; }
+.card:nth-child(4) { animation-delay: 0.95s; }
+.card:nth-child(5) { animation-delay: 1.1s; }
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+
+.icon {
+    transition: transform 0.3s ease;
+}
+
+.card:hover .icon {
+    transform: scale(1.08);
+}
+
+.card a {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.card a:hover {
+    transform: scale(1.05);
+}
+
+footer {
+    animation: fadeIn 0.8s ease-out 1.3s backwards;
+}
+
+.exit-btn {
+    animation: fadeDown 0.6s ease-out 0.8s backwards;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.exit-btn:hover {
+    background-color: #0D1C40;
+    transform: translateY(-2px);
+}
+

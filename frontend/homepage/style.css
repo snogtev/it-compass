@@ -21,10 +21,17 @@ body {
         url("assets/background/arc1.svg"),
         url("assets/background/arc2.svg"),
         url("assets/background/arc3.svg"),
-        url("assets/background/arc4.svg");
+        url("assets/background/arc4.svg"),
+        radial-gradient(circle at center, #073EC5 0%, #11234E 80%, #0a1530 100%);
     background-repeat: no-repeat;
-    background-size: 1100px 930px, 250px 300px, 283px 335px, 550px 603px, 403px 477px;
-    background-position: 800px 67px, 1650px -10px, 0px -10px, 0px 550px, 0px 500px;   
+    background-size: 1100px 930px, 250px 300px, 283px 335px, 550px 603px, 403px 477px, cover;
+    background-position:
+        right 0px bottom -47px,     /* laptop */
+        right 0px top -10px,        /* arc1 */
+        left 0 top -10px,            /* arc2 */
+        left 0 bottom -203px,        /* arc3 */
+        left 0 bottom -27px,         /* arc4 */
+        center;
     background-attachment: scroll;  /* не скроллится */
 
 }
