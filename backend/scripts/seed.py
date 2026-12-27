@@ -67,10 +67,10 @@ async def main():
             logger.info('Существующие записи в справочных таблицах очищены')
 
             await seed_direct_tables(conn)
-            logger.info('Родительские таблицы заполнены')
+            logger.info('Родительские справочные таблицы заполнены')
 
             await seed_dependent_tables(conn)
-            logger.info('Зависимые таблицы заполнены')
+            logger.info('Зависимые справочные таблицы заполнены')
     except ConnectionRefusedError:
         logger.error('Не удалось установить соединение с PostgreSQL')
 
